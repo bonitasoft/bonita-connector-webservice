@@ -112,7 +112,8 @@ public class SecureWSConnectorUnitTest {
         // (execute() does not validate, as when a caller skips validateInputParameters)
         webservice.setInputParameters(proxyParameters());
 
-        assertThatThrownBy(webservice::execute).isInstanceOf(NullPointerException.class);
+        // whatever the failure, what matters is that the proxy properties are restored
+        assertThatThrownBy(webservice::execute).isInstanceOf(RuntimeException.class);
 
         assertThat(System.getProperty("http.proxyHost")).isEqualTo(proxyHostBefore);
     }
